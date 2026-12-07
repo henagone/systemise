@@ -1,0 +1,222 @@
+# =============================================================================
+# customize — i3wm desktop dotfiles
+#
+# Bootstrap initial :  mise bootstrap
+# Mise à jour :        mise bootstrap --update  (ou service systemd auto)
+# =============================================================================
+
+# ── Outils gérés par mise ────────────────────────────────────────────────────
+[tools]
+k9s     = "latest"
+lazygit = "latest"
+neovim  = "latest"
+"npm:@anthropic-ai/claude-code" = "latest"
+"npm:@bitwarden/cli"            = "latest"
+
+# ── Bootstrap ─────────────────────────────────────────────────────────────────
+
+[bootstrap.user]
+login_shell = "/usr/bin/zsh"
+
+# Dépôts git à cloner
+[bootstrap.repos]
+"~/.oh-my-zsh"                             = { url = "https://github.com/ohmyzsh/ohmyzsh.git" }
+"~/.oh-my-zsh/custom/themes/powerlevel10k" = { url = "https://github.com/romkatv/powerlevel10k.git" }
+
+# Service systemd utilisateur : mise à jour automatique au démarrage de session
+[bootstrap.linux.systemd.units.customize-update]
+description     = "Mise à jour des dotfiles customize"
+type            = "oneshot"
+after           = ["graphical-session.target"]
+wanted_by       = ["graphical-session.target"]
+exec_start      = "/bin/bash -c 'git -C {{ config_root }} pull --ff-only 2>/dev/null; ~/.local/bin/mise --cd {{ config_root }} bootstrap --only dotfiles,tools'"
+standard_output = "journal"
+standard_error  = "journal"
+
+# Paquets apt
+[bootstrap.packages]
+## Gestionnaire de fenêtres & bureau
+"apt:i3"                 = "latest"
+"apt:polybar"            = "latest"
+"apt:dunst"              = "latest"
+"apt:libnotify-bin"      = "latest"   # notify-send (scripts polybar)
+"apt:dex"                = "latest"   # XDG autostart
+"apt:xss-lock"           = "latest"   # verrouillage à la suspension
+"apt:picom"              = "latest"   # compositeur (transparence, ombres)
+"apt:feh"                = "latest"   # fond d'écran
+"apt:x11-xserver-utils"  = "latest"   # xrandr
+"apt:arandr"             = "latest"   # GUI xrandr
+"apt:autorandr"          = "latest"   # profils moniteurs automatiques
+"apt:numlockx"           = "latest"
+"apt:x11-xkb-utils"      = "latest"   # setxkbmap
+"apt:rofi"               = "latest"
+"apt:flameshot"          = "latest"
+"apt:xclip"              = "latest"   # copie écran → presse-papiers
+"apt:blueman"            = "latest"
+"apt:brightnessctl"      = "latest"
+## Applications
+"apt:firefox"            = "latest"
+"apt:easyeffects"        = "latest"   # réduction de bruit RNNoise
+"apt:kitty"              = "latest"
+## Shell
+"apt:zsh"                = "latest"
+"apt:git"                = "latest"
+## Dépendances scripts polybar
+"apt:acpi"               = "latest"
+"apt:pamixer"            = "latest"
+## Polices
+"apt:fonts-font-awesome" = "latest"
+
+# ── Dotfiles ──────────────────────────────────────────────────────────────────
+[dotfiles]
+
+# ── Thème de curseur ─────────────────────────────────────────────────────────
+"~/.local/share/icons/Future-dark-cursors" = "cursors/Future-dark-cursors"
+
+# Activation GTK
+"~/.config/gtk-3.0/settings.ini" = { content = "[Settings]\ngtk-cursor-theme-name=Future-dark-cursors\ngtk-cursor-theme-size=32\n" }
+"~/.config/gtk-4.0/settings.ini" = { content = "[Settings]\ngtk-cursor-theme-name=Future-dark-cursors\ngtk-cursor-theme-size=32\n" }
+
+# Activation X11 (lu par xrdb, appelé dans .xsessionrc)
+"~/.Xresources" = { content = "Xcursor.theme: Future-dark-cursors\nXcursor.size: 32\n" }
+
+# ── i3 ───────────────────────────────────────────────────────────────────────
+"~/.config/i3/config" = "configs/i3/config"
+
+# ── dunst ────────────────────────────────────────────────────────────────────
+"~/.config/dunst/dunstrc" = "configs/dunst/dunstrc"
+
+# ── polybar ──────────────────────────────────────────────────────────────────
+"~/.config/polybar/config.ini"                 = "configs/polybar/config.ini"
+"~/.config/polybar/launch.sh"                  = "configs/polybar/launch.sh"
+"~/.config/polybar/scripts/battery.sh"         = "configs/polybar/scripts/battery.sh"
+"~/.config/polybar/scripts/battery_details.sh" = "configs/polybar/scripts/battery_details.sh"
+"~/.config/polybar/scripts/volume.sh"          = "configs/polybar/scripts/volume.sh"
+"~/.config/polybar/scripts/volume_details.sh"  = "configs/polybar/scripts/volume_details.sh"
+
+# ── wallpaper ─────────────────────────────────────────────────────────────────
+"~/.config/wallpaper/wallpaper-pirat.png" = { source = "wallpapers/wallpaper-pirat.png", mode = "copy" }
+
+# ── kitty ─────────────────────────────────────────────────────────────────────
+"~/.config/kitty/kitty.conf" = "configs/kitty/kitty.conf"
+
+# ── k9s ──────────────────────────────────────────────────────────────────────
+"~/.config/k9s/config.yaml"  = "configs/k9s/config.yaml"
+"~/.config/k9s/aliases.yaml" = "configs/k9s/aliases.yaml"
+"~/.config/k9s/plugins.yaml" = "configs/k9s/plugins.yaml"
+
+# ── easyeffects ──────────────────────────────────────────────────────────────
+"~/.config/easyeffects/input/rnnoise.json" = "configs/easyeffects/rnnoise.json"
+
+# ── rofi ─────────────────────────────────────────────────────────────────────
+"~/.config/rofi/config.rasi" = "configs/rofi/config.rasi"
+
+# ── autorandr ────────────────────────────────────────────────────────────────
+"~/.config/autorandr" = { source = "configs/autorandr", mode = "symlink-each" }
+
+# ── screenlayouts ─────────────────────────────────────────────────────────────
+"~/.screenlayout/bureau.sh"      = "configs/screenlayout/bureau.sh"
+"~/.screenlayout/maison.sh"      = "configs/screenlayout/maison.sh"
+"~/.screenlayout/espace-vert.sh" = "configs/screenlayout/espace-vert.sh"
+
+# ── zsh ──────────────────────────────────────────────────────────────────────
+"~/.zshrc" = "configs/zsh/.zshrc"
+
+# ── Session X ────────────────────────────────────────────────────────────────
+"~/.xsessionrc" = { content = """
+# Activer mise (binaires gérés disponibles dans la session)
+eval "$($HOME/.local/bin/mise activate bash)" 2>/dev/null || true
+
+# Disposition clavier Eurkey avant le démarrage d'i3
+setxkbmap eu
+
+# Démarrer GNOME keyring en tant qu'agent SSH
+if command -v gnome-keyring-daemon >/dev/null 2>&1; then
+  eval $(gnome-keyring-daemon --start --components=pkcs11,secrets,ssh)
+  export SSH_AUTH_SOCK
+fi
+
+# Appliquer les ressources X (curseur…)
+[ -f "$HOME/.Xresources" ] && xrdb -merge "$HOME/.Xresources"
+""", permissions = "0644" }
+
+"~/.xprofile" = { content = """
+eval "$($HOME/.local/bin/mise activate bash)" 2>/dev/null || true
+""", permissions = "0644" }
+
+# Entrée session XDG pour GDM/LightDM
+"~/.local/share/xsessions/i3.desktop" = { content = """
+[Desktop Entry]
+Name=i3
+Comment=improved dynamic tiling window manager
+Exec=i3
+TryExec=i3
+Type=Application
+X-LightDM-DesktopName=i3
+DesktopNames=i3
+""" }
+
+# ── Tâche bootstrap (exécutée en dernière étape de mise bootstrap) ────────────
+[tasks.bootstrap]
+description = "Installations complémentaires non gérables par apt"
+run = """
+#!/usr/bin/env bash
+set -euo pipefail
+
+# ── Polices MesloLGS NF (Powerlevel10k) ─────────────────────────────────────
+FONTS_DIR="$HOME/.local/share/fonts"
+mkdir -p "$FONTS_DIR"
+declare -a P10K_FONTS=(
+  "MesloLGS NF Regular.ttf"
+  "MesloLGS NF Bold.ttf"
+  "MesloLGS NF Italic.ttf"
+  "MesloLGS NF Bold Italic.ttf"
+)
+FONT_BASE="https://github.com/romkatv/powerlevel10k-media/raw/master"
+needs_cache=false
+for font in "${P10K_FONTS[@]}"; do
+  if [[ ! -f "$FONTS_DIR/$font" ]]; then
+    echo "Téléchargement police : $font"
+    curl -fsSL "$FONT_BASE/${font// /%20}" -o "$FONTS_DIR/$font"
+    needs_cache=true
+  fi
+done
+$needs_cache && fc-cache -f "$FONTS_DIR"
+
+# ── Bitwarden Desktop ────────────────────────────────────────────────────────
+if ! command -v bitwarden >/dev/null 2>&1; then
+  echo "Installation Bitwarden Desktop..."
+  BW_VERSION=$(curl -fsSL "https://api.github.com/repos/bitwarden/clients/releases/latest" \
+    | grep '"tag_name"' | grep 'desktop' | head -1 | cut -d'"' -f4 | sed 's/desktop-v//' || echo "")
+  if [[ -n "$BW_VERSION" ]]; then
+    wget -qO /tmp/bitwarden.deb \
+      "https://github.com/bitwarden/clients/releases/download/desktop-v${BW_VERSION}/Bitwarden-${BW_VERSION}-amd64.deb"
+    sudo apt install -y /tmp/bitwarden.deb && rm /tmp/bitwarden.deb
+  else
+    echo "WARN: Impossible de détecter la version Bitwarden, installation manuelle requise."
+  fi
+fi
+
+# ── Teams for Linux ──────────────────────────────────────────────────────────
+if ! command -v teams-for-linux >/dev/null 2>&1; then
+  echo "Installation Teams for Linux..."
+  TFL_VERSION=$(curl -fsSL "https://api.github.com/repos/IsmaelMartinez/teams-for-linux/releases/latest" \
+    | grep '"tag_name"' | cut -d'"' -f4 | sed 's/v//')
+  wget -qO /tmp/teams.deb \
+    "https://github.com/IsmaelMartinez/teams-for-linux/releases/download/v${TFL_VERSION}/teams-for-linux_${TFL_VERSION}_amd64.deb"
+  sudo apt install -y /tmp/teams.deb && rm /tmp/teams.deb
+fi
+
+# ── YubiOATH Flutter ─────────────────────────────────────────────────────────
+if ! command -v yubioath-flutter >/dev/null 2>&1 && command -v snap >/dev/null 2>&1; then
+  echo "Installation YubiOATH Flutter via Snap..."
+  sudo snap install yubioath-flutter
+fi
+
+# ── EasyEffects : preset RNNoise par défaut ───────────────────────────────────
+if command -v dconf >/dev/null 2>&1; then
+  dconf write /com/github/wwmm/easyeffects/last-used-input-preset "'rnnoise'"
+fi
+
+echo "Bootstrap terminé."
+"""

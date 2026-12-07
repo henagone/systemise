@@ -1,0 +1,92 @@
+configuration {
+    modes:              "drun,run,window";
+    font:               "MesloLGS Nerd Font 11";
+    show-icons:         true;
+    icon-theme:         "Yaru-dark";
+    drun-display-format: "{name}";
+    disable-history:    false;
+    cycle:              true;
+    terminal:           "kitty";
+}
+
+* {
+    bg:          #c1c1c1;
+    bg-alt:      #a1a1a1;
+    fg:          #1d1d1d;
+    fg-alt:      #5e5e5e;
+    selected-bg: #5e5e5e;
+    selected-fg: #c1c1c1;
+    border-col:  #1d1d1d;
+    urgent:      #A54242;
+
+    background-color:   transparent;
+    text-color:         @fg;
+}
+
+window {
+    width:              400px;
+    border:             2px solid;
+    border-color:       @border-col;
+    border-radius:      0px;
+    background-color:   @bg;
+    padding:            0;
+}
+
+mainbox {
+    background-color:   @bg;
+    children:           [ inputbar, listview ];
+    spacing:            0;
+}
+
+inputbar {
+    background-color:   @bg-alt;
+    padding:            8px 12px;
+    spacing:            8px;
+    children:           [ prompt, entry ];
+}
+
+prompt {
+    background-color:   transparent;
+    text-color:         @fg-alt;
+    padding:            0;
+}
+
+entry {
+    background-color:   transparent;
+    text-color:         @fg;
+    placeholder:        "Rechercher…";
+    placeholder-color:  @fg-alt;
+}
+
+listview {
+    background-color:   @bg;
+    padding:            4px 0;
+    lines:              8;
+    scrollbar:          false;
+}
+
+element {
+    background-color:   transparent;
+    padding:            6px 12px;
+    spacing:            8px;
+    children:           [ element-icon, element-text ];
+}
+
+element selected {
+    background-color:   @selected-bg;
+    text-color:         @selected-fg;
+}
+
+element-icon {
+    size:               20px;
+    background-color:   transparent;
+}
+
+element-text {
+    background-color:   transparent;
+    highlight:          bold;
+}
+
+element urgent {
+    text-color:         @urgent;
+}
