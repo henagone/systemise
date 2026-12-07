@@ -35,25 +35,38 @@ standard_error  = "journal"
 
 # Paquets apt
 [bootstrap.packages]
-## Gestionnaire de fenêtres & bureau
+## Gestionnaire de fenêtres & bureau (i3 / X11 — conservé comme repli)
 "apt:i3"                 = "latest"
 "apt:polybar"            = "latest"
 "apt:dunst"              = "latest"
 "apt:libnotify-bin"      = "latest"   # notify-send (scripts polybar)
 "apt:dex"                = "latest"   # XDG autostart
-"apt:xss-lock"           = "latest"   # verrouillage à la suspension
-"apt:picom"              = "latest"   # compositeur (transparence, ombres)
-"apt:feh"                = "latest"   # fond d'écran
+"apt:xss-lock"           = "latest"   # verrouillage à la suspension (i3)
+"apt:picom"              = "latest"   # compositeur X11 (transparence, ombres)
+"apt:feh"                = "latest"   # fond d'écran X11
 "apt:x11-xserver-utils"  = "latest"   # xrandr
 "apt:arandr"             = "latest"   # GUI xrandr
-"apt:autorandr"          = "latest"   # profils moniteurs automatiques
+"apt:autorandr"          = "latest"   # profils moniteurs X11
 "apt:numlockx"           = "latest"
 "apt:x11-xkb-utils"      = "latest"   # setxkbmap
 "apt:rofi"               = "latest"
 "apt:flameshot"          = "latest"
-"apt:xclip"              = "latest"   # copie écran → presse-papiers
+"apt:xclip"              = "latest"   # presse-papiers X11
 "apt:blueman"            = "latest"
 "apt:brightnessctl"      = "latest"
+## Sway / Wayland
+"apt:sway"                    = "latest"   # compositeur Wayland + gestionnaire de fenêtres
+"apt:swaylock"                = "latest"   # verrouillage d'écran Wayland
+"apt:swayidle"                = "latest"   # gestion veille → swaylock
+"apt:swaybg"                  = "latest"   # fond d'écran Wayland (remplace feh)
+"apt:waybar"                  = "latest"   # barre de statut Wayland (remplace polybar)
+"apt:mako-notifier"           = "latest"   # notifications Wayland (remplace dunst)
+"apt:xwayland"                = "latest"   # compatibilité apps X11 sous Wayland
+"apt:xdg-desktop-portal-wlr"  = "latest"   # portail XDG (partage d'écran, sélecteur de fichiers)
+"apt:wl-clipboard"            = "latest"   # presse-papiers Wayland (wl-copy / wl-paste)
+"apt:grim"                    = "latest"   # capture d'écran Wayland
+"apt:slurp"                   = "latest"   # sélection de région pour grim
+"apt:kanshi"                  = "latest"   # profils de moniteurs Wayland (remplace autorandr)
 ## Applications
 "apt:firefox"            = "latest"
 "apt:easyeffects"        = "latest"   # réduction de bruit RNNoise
@@ -82,6 +95,12 @@ standard_error  = "journal"
 
 # ── i3 ───────────────────────────────────────────────────────────────────────
 "~/.config/i3/config" = "configs/i3/config"
+
+# ── sway ─────────────────────────────────────────────────────────────────────
+"~/.config/sway/config" = "configs/sway/config"
+
+# ── swaylock ─────────────────────────────────────────────────────────────────
+"~/.config/swaylock/config" = "configs/swaylock/config"
 
 # ── dunst ────────────────────────────────────────────────────────────────────
 "~/.config/dunst/dunstrc" = "configs/dunst/dunstrc"
@@ -144,7 +163,7 @@ fi
 eval "$($HOME/.local/bin/mise activate bash)" 2>/dev/null || true
 """, permissions = "0644" }
 
-# Entrée session XDG pour GDM/LightDM
+# Entrée session XDG pour GDM/LightDM (i3)
 "~/.local/share/xsessions/i3.desktop" = { content = """
 [Desktop Entry]
 Name=i3
@@ -154,6 +173,19 @@ TryExec=i3
 Type=Application
 X-LightDM-DesktopName=i3
 DesktopNames=i3
+""" }
+
+# Entrée session Wayland pour GDM (sway)
+# Note : le paquet sway installe déjà /usr/share/wayland-sessions/sway.desktop ;
+# ce fichier local permet de personnaliser la commande de lancement (env vars Wayland).
+"~/.local/share/wayland-sessions/sway.desktop" = { content = """
+[Desktop Entry]
+Name=Sway
+Comment=An i3-compatible Wayland compositor
+Exec=env MOZ_ENABLE_WAYLAND=1 QT_QPA_PLATFORM=wayland GDK_BACKEND=wayland sway
+TryExec=sway
+Type=Application
+DesktopNames=sway
 """ }
 
 # ── Tâche bootstrap (exécutée en dernière étape de mise bootstrap) ────────────

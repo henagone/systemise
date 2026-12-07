@@ -1,0 +1,210 @@
+# sway config — inspiré de la config i3
+
+set $mod Mod4
+
+font pango:MesloLGS NF 10
+
+# ── Clavier & pavé numérique ─────────────────────────────────────────────────
+input type:keyboard {
+    xkb_layout eu
+    numlock enabled
+}
+
+# ── Souris & touchpad ────────────────────────────────────────────────────────
+input type:touchpad {
+    tap enabled
+    natural_scroll enabled
+}
+
+# ── Thème de curseur ──────────────────────────────────────────────────────────
+seat seat0 xcursor_theme Future-dark-cursors 32
+
+# ── Affichage ────────────────────────────────────────────────────────────────
+# La gamma xrandr (--gamma 1.5) n'a pas d'équivalent natif dans Sway.
+# Installer wl-gammactl si nécessaire : wl-gammactl -g 1.5
+output eDP-1 adaptive_sync on
+
+# Fond d'écran (remplace feh --bg-fill)
+output * bg ~/.config/wallpaper/wallpaper-pirat.png fill
+
+# Workspace sur écran principal
+workspace 1 output eDP-1
+workspace 9 output eDP-1
+
+# ── Variables couleurs (reprises depuis i3) ───────────────────────────────────
+set $bgcolor    #c1c1c1
+set $in-bgcolor #a1a1a1
+set $text       #1d1d1d
+set $indicator  #a1a1a1
+set $in-text    #717171
+
+#                       border      background  text        indicator   child_border
+client.focused          $bgcolor    $bgcolor    $text       $indicator  $bgcolor
+client.unfocused        $bgcolor    $bgcolor    $in-text    $in-bgcolor $in-bgcolor
+client.focused_inactive $bgcolor    $bgcolor    $in-text    $in-bgcolor $in-bgcolor
+client.urgent           $bgcolor    $bgcolor    $text       $bgcolor    $bgcolor
+
+# ── Mise en page ─────────────────────────────────────────────────────────────
+gaps top 2
+workspace_layout default
+default_orientation horizontal
+floating_modifier $mod normal
+
+# ── Démarrage session ─────────────────────────────────────────────────────────
+# Exporter les variables Wayland pour systemd/D-Bus (nécessaire hors GDM)
+exec dbus-update-activation-environment --systemd WAYLAND_DISPLAY XDG_CURRENT_DESKTOP=sway
+exec systemctl --user import-environment WAYLAND_DISPLAY XDG_CURRENT_DESKTOP
+
+# EasyEffects (réduction de bruit RNNoise)
+exec easyeffects --gapplication-service
+
+# Barre de statut (remplace polybar)
+exec_always pkill waybar 2>/dev/null; waybar
+
+# Notifications Wayland (remplace dunst)
+exec mako
+
+# Gestionnaire Bluetooth
+exec blueman-applet
+
+# AWS VPN Client
+exec /opt/awsvpnclient/AWS\ VPN\ Client
+
+# Bitwarden
+exec bitwarden
+
+# Gestion de la veille : swaylock après 5 min d'inactivité, écran éteint après 10 min
+exec swayidle -w \
+    timeout 300  'swaylock -f' \
+    timeout 600  'swaymsg "output * dpms off"' \
+    resume       'swaymsg "output * dpms on"' \
+    before-sleep 'swaylock -f'
+
+# ── Luminosité ───────────────────────────────────────────────────────────────
+bindsym XF86MonBrightnessUp   exec brightnessctl set +10%
+bindsym XF86MonBrightnessDown exec brightnessctl set 10%-
+
+# ── Volume ───────────────────────────────────────────────────────────────────
+bindsym XF86AudioRaiseVolume exec pactl set-sink-volume @DEFAULT_SINK@ +10%
+bindsym XF86AudioLowerVolume exec pactl set-sink-volume @DEFAULT_SINK@ -10%
+bindsym XF86AudioMute        exec pactl set-sink-mute @DEFAULT_SINK@ toggle
+bindsym XF86AudioMicMute     exec pactl set-source-mute @DEFAULT_SOURCE@ toggle
+
+# ── Navigation fenêtres ──────────────────────────────────────────────────────
+bindsym $mod+Left  focus left
+bindsym $mod+Down  focus down
+bindsym $mod+Up    focus up
+bindsym $mod+Right focus right
+
+bindsym $mod+Shift+Left  move left
+bindsym $mod+Shift+Down  move down
+bindsym $mod+Shift+Up    move up
+bindsym $mod+Shift+Right move right
+
+# ── Mise en page conteneurs ──────────────────────────────────────────────────
+bindsym $mod+h split horizontal
+bindsym $mod+v split vertical
+bindsym $mod+f fullscreen toggle
+bindsym $mod+s layout stacking
+bindsym $mod+w layout tabbed
+bindsym $mod+t layout toggle split
+bindsym $mod+Shift+space floating toggle
+bindsym $mod+space       focus mode_toggle
+
+# ── Workspaces ───────────────────────────────────────────────────────────────
+set $ws1 "1"
+set $ws2 "2"
+set $ws3 "3"
+set $ws4 "4"
+set $ws5 "5"
+set $ws6 "6"
+set $ws7 "7"
+set $ws8 "8"
+set $ws9 "9"
+
+bindsym $mod+1 workspace number $ws1
+bindsym $mod+2 workspace number $ws2
+bindsym $mod+3 workspace number $ws3
+bindsym $mod+4 workspace number $ws4
+bindsym $mod+5 workspace number $ws5
+bindsym $mod+6 workspace number $ws6
+bindsym $mod+7 workspace number $ws7
+bindsym $mod+8 workspace number $ws8
+bindsym $mod+9 workspace number $ws9
+
+bindsym $mod+Shift+1 move container to workspace number $ws1
+bindsym $mod+Shift+2 move container to workspace number $ws2
+bindsym $mod+Shift+3 move container to workspace number $ws3
+bindsym $mod+Shift+4 move container to workspace number $ws4
+bindsym $mod+Shift+5 move container to workspace number $ws5
+bindsym $mod+Shift+6 move container to workspace number $ws6
+bindsym $mod+Shift+7 move container to workspace number $ws7
+bindsym $mod+Shift+8 move container to workspace number $ws8
+bindsym $mod+Shift+9 move container to workspace number $ws9
+
+# ── Lancement d'applications ─────────────────────────────────────────────────
+# nixGLIntel retiré : kitty supporte Wayland nativement
+bindsym $mod+Return exec kitty
+bindsym $mod+b      exec firefox
+bindsym $mod+x      exec bitwarden
+bindsym $mod+e      exec nautilus
+bindsym $mod+y      exec yubioath-flutter
+bindsym $mod+c      exec slack
+bindsym $mod+k      exec kitty k9s
+bindsym $mod+i      exec kitty --working-directory /home/bgalinier/repos -- nvim
+bindsym $mod+p      exec env XDG_CURRENT_DESKTOP=GNOME gnome-control-center
+bindsym $mod+z      exec /opt/awsvpnclient/AWS\ VPN\ Client
+bindsym $mod+d      exec rofi -show run
+bindsym $mod+Tab    exec rofi -show window
+
+# ── Captures d'écran (grim + slurp — remplace flameshot) ─────────────────────
+# Sélection de zone → fichier + presse-papiers
+bindsym $mod+Shift+s exec grim -g "$(slurp)" - | tee ~/Pictures/screenshot-$(date +%Y%m%d-%H%M%S).png | wl-copy
+
+# ── Moniteurs — profils kanshi (remplace autorandr) ──────────────────────────
+bindsym $mod+Control+s exec kanshictl switch solo
+bindsym $mod+Control+b exec kanshictl switch blue
+bindsym $mod+Control+r exec kanshictl switch red
+bindsym $mod+Control+v exec kanshictl switch green
+bindsym $mod+Control+j exec kanshictl switch yellow
+bindsym $mod+Control+h exec kanshictl switch horloge
+bindsym $mod+Control+p exec kanshictl switch pirat
+bindsym $mod+Control+a exec kanshictl switch agora
+bindsym $mod+Control+m exec kanshictl switch maison
+
+# ── Système ───────────────────────────────────────────────────────────────────
+bindsym $mod+l             exec swaylock
+bindsym $mod+Shift+q       kill
+bindsym $mod+Shift+r       reload
+bindsym $mod+Shift+e       exec swaynag -t warning -m 'Quitter Sway ? Votre session sera fermée.' \
+                               -B 'Oui, quitter' 'swaymsg exit'
+bindsym --release Control+Mod1+Delete exec swaynag -t error \
+                               -m 'Arrêter le système ?' \
+                               -B 'Oui, éteindre' 'systemctl poweroff'
+
+# ── Redimensionnement ────────────────────────────────────────────────────────
+mode "resize" {
+    bindsym Left  resize grow   width  10 px or 10 ppt
+    bindsym Down  resize shrink height 10 px or 10 ppt
+    bindsym Up    resize grow   height 10 px or 10 ppt
+    bindsym Right resize shrink width  10 px or 10 ppt
+
+    bindsym Return mode "default"
+    bindsym Escape mode "default"
+    bindsym $mod+r mode "default"
+}
+
+bindsym $mod+r mode "resize"
+
+# ── Règles fenêtres ──────────────────────────────────────────────────────────
+# Apps Wayland natives → app_id ; apps XWayland → class/title
+for_window [app_id="sway-nagbar"]       floating enable
+for_window [class="AWS VPN Client"]     floating disable, move to workspace $ws1
+for_window [app_id="gnome-control-center"] move to workspace $ws9
+for_window [class="Bitwarden"]          move to workspace $ws1, move left, resize set 80 ppt 100 ppt
+for_window [class="firefox"]            move to workspace $ws2
+for_window [app_id="firefox"]           move to workspace $ws2
+for_window [class="Slack"]              move to workspace $ws3
+for_window [class="Gnome-Terminal"]     move to workspace $ws4
+for_window [title="nvim.*"]             move to workspace $ws4
+for_window [title="K9s-console"]        move to workspace $ws8

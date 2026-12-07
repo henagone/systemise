@@ -1,0 +1,42 @@
+# swaylock configuration
+# Inspiré des options i3lock dans la config i3 :
+#   i3lock --blur 9 --keylayout 1 --indicator --clock --date-str="%d/%m/%Y" --inside-color=#2a2a2a
+#
+# Note : le blur d'écran n'est pas supporté par swaylock standard.
+# Pour l'effet blur, utiliser swaylock-effects (compilation depuis les sources).
+# En attendant, le fond est la couleur unie #2a2a2a.
+
+# Fond
+color=2a2a2a
+
+# Comportement
+show-keyboard-layout
+show-failed-attempts
+ignore-empty-password
+daemonize
+
+# Police (cohérente avec la config sway)
+font=MesloLGS NF
+
+# Anneau de saisie — couleurs reprises depuis i3 ($bgcolor / $in-bgcolor / $text)
+inside-color=2a2a2aff
+ring-color=c1c1c1ff
+line-color=00000000
+text-color=c1c1c1ff
+key-hl-color=c1c1c1ff
+bs-hl-color=a1a1a1ff
+
+# État "effacement"
+inside-clear-color=2a2a2aff
+ring-clear-color=a1a1a1ff
+text-clear-color=717171ff
+
+# État "vérification"
+inside-ver-color=2a2a2aff
+ring-ver-color=a1a1a1ff
+text-ver-color=c1c1c1ff
+
+# État "erreur"
+inside-wrong-color=2a2a2aff
+ring-wrong-color=ff4444ff
+text-wrong-color=ff4444ff
