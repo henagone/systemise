@@ -10,6 +10,10 @@ plugins=(git z docker)
 source "$ZSH/oh-my-zsh.sh"
 
 # mise activation (runtimes gérés)
+# ~/.local/bin n'est pas forcément dans le PATH sous une session Wayland/sway
+# (~/.profile et ~/.xprofile ne sont pas lus) : on l'ajoute explicitement.
+typeset -U path
+path=("$HOME/.local/bin" $path)
 eval "$(mise activate zsh)"
 
 # Config p10k (générer avec : p10k configure)

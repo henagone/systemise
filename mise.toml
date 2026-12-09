@@ -10,8 +10,6 @@
 k9s     = "latest"
 lazygit = "latest"
 neovim  = "latest"
-"npm:@anthropic-ai/claude-code" = "latest"
-"npm:@bitwarden/cli"            = "latest"
 
 # ── Bootstrap ─────────────────────────────────────────────────────────────────
 
@@ -99,6 +97,10 @@ standard_error  = "journal"
 # ── sway ─────────────────────────────────────────────────────────────────────
 "~/.config/sway/config" = "configs/sway/config"
 
+# ── waybar ───────────────────────────────────────────────────────────────────
+"~/.config/waybar/config"    = "configs/waybar/config"
+"~/.config/waybar/style.css" = "configs/waybar/style.css"
+
 # ── swaylock ─────────────────────────────────────────────────────────────────
 "~/.config/swaylock/config" = "configs/swaylock/config"
 
@@ -127,7 +129,7 @@ standard_error  = "journal"
 # ── easyeffects ──────────────────────────────────────────────────────────────
 "~/.config/easyeffects/input/rnnoise.json" = "configs/easyeffects/rnnoise.json"
 
-# ── rofi ─────────────────────────────────────────────────────────────────────
+# ── rofi ───────────────────────────────────────────────────────────────────
 "~/.config/rofi/config.rasi" = "configs/rofi/config.rasi"
 
 # ── autorandr ────────────────────────────────────────────────────────────────
@@ -139,7 +141,7 @@ standard_error  = "journal"
 "~/.screenlayout/espace-vert.sh" = "configs/screenlayout/espace-vert.sh"
 
 # ── zsh ──────────────────────────────────────────────────────────────────────
-"~/.zshrc" = "configs/zsh/.zshrc"
+"~/.zshrc" = "configs/zsh/.zshrc" 
 
 # ── Session X ────────────────────────────────────────────────────────────────
 "~/.xsessionrc" = { content = """
@@ -182,7 +184,7 @@ DesktopNames=i3
 [Desktop Entry]
 Name=Sway
 Comment=An i3-compatible Wayland compositor
-Exec=env MOZ_ENABLE_WAYLAND=1 QT_QPA_PLATFORM=wayland GDK_BACKEND=wayland sway
+Exec=env MOZ_ENABLE_WAYLAND=1 QT_QPA_PLATFORM=wayland GDK_BACKEND=wayland sway --unsupported-gpu
 TryExec=sway
 Type=Application
 DesktopNames=sway
@@ -195,59 +197,29 @@ run = """
 #!/usr/bin/env bash
 set -euo pipefail
 
-# ── Polices MesloLGS NF (Powerlevel10k) ─────────────────────────────────────
+# ── Nerd Fonts (Meslo, Ubuntu) ───────────────────────────────────────────────
 FONTS_DIR="$HOME/.local/share/fonts"
-mkdir -p "$FONTS_DIR"
-declare -a P10K_FONTS=(
-  "MesloLGS NF Regular.ttf"
-  "MesloLGS NF Bold.ttf"
-  "MesloLGS NF Italic.ttf"
-  "MesloLGS NF Bold Italic.ttf"
-)
-FONT_BASE="https://github.com/romkatv/powerlevel10k-media/raw/master"
 needs_cache=false
-for font in "${P10K_FONTS[@]}"; do
-  if [[ ! -f "$FONTS_DIR/$font" ]]; then
-    echo "Téléchargement police : $font"
-    curl -fsSL "$FONT_BASE/${font// /%20}" -o "$FONTS_DIR/$font"
+for name in Meslo Ubuntu; do
+  dest="$FONTS_DIR/NerdFonts/$name"
+  if [[ ! -d "$dest" ]]; then
+    echo "Téléchargement Nerd Font : $name"
+    mkdir -p "$dest"
+    curl -fsSL "https://github.com/ryanoasis/nerd-fonts/releases/latest/download/$name.tar.xz" \
+      | tar -xJ -C "$dest"
     needs_cache=true
   fi
 done
 $needs_cache && fc-cache -f "$FONTS_DIR"
 
-# ── Bitwarden Desktop ────────────────────────────────────────────────────────
-if ! command -v bitwarden >/dev/null 2>&1; then
-  echo "Installation Bitwarden Desktop..."
-  BW_VERSION=$(curl -fsSL "https://api.github.com/repos/bitwarden/clients/releases/latest" \
-    | grep '"tag_name"' | grep 'desktop' | head -1 | cut -d'"' -f4 | sed 's/desktop-v//' || echo "")
-  if [[ -n "$BW_VERSION" ]]; then
-    wget -qO /tmp/bitwarden.deb \
-      "https://github.com/bitwarden/clients/releases/download/desktop-v${BW_VERSION}/Bitwarden-${BW_VERSION}-amd64.deb"
-    sudo apt install -y /tmp/bitwarden.deb && rm /tmp/bitwarden.deb
-  else
-    echo "WARN: Impossible de détecter la version Bitwarden, installation manuelle requise."
-  fi
-fi
-
 # ── Teams for Linux ──────────────────────────────────────────────────────────
 if ! command -v teams-for-linux >/dev/null 2>&1; then
   echo "Installation Teams for Linux..."
-  TFL_VERSION=$(curl -fsSL "https://api.github.com/repos/IsmaelMartinez/teams-for-linux/releases/latest" \
+  TFL_VERSION=$(curl -fsSL "https://api.github.com/re  pos/IsmaelMartinez/teams-for-linux/releases/latest" \
     | grep '"tag_name"' | cut -d'"' -f4 | sed 's/v//')
-  wget -qO /tmp/teams.deb \
+  wget -qO /tmp/teams.deb
     "https://github.com/IsmaelMartinez/teams-for-linux/releases/download/v${TFL_VERSION}/teams-for-linux_${TFL_VERSION}_amd64.deb"
   sudo apt install -y /tmp/teams.deb && rm /tmp/teams.deb
-fi
-
-# ── YubiOATH Flutter ─────────────────────────────────────────────────────────
-if ! command -v yubioath-flutter >/dev/null 2>&1 && command -v snap >/dev/null 2>&1; then
-  echo "Installation YubiOATH Flutter via Snap..."
-  sudo snap install yubioath-flutter
-fi
-
-# ── EasyEffects : preset RNNoise par défaut ───────────────────────────────────
-if command -v dconf >/dev/null 2>&1; then
-  dconf write /com/github/wwmm/easyeffects/last-used-input-preset "'rnnoise'"
 fi
 
 echo "Bootstrap terminé."

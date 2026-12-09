@@ -101,7 +101,7 @@ bindsym --release Control+Mod1+Delete exec --no-startup-id "i3-nagbar -t error -
 exec --no-startup-id bash -c 'sleep 3 && flameshot'
 bindsym $mod+Shift+s exec --no-startup-id flameshot gui
 # start a terminal
-bindsym $mod+Return exec --no-startup-id nixGLIntel kitty
+bindsym $mod+Return exec --no-startup-id kitty
 # start a web browser
 bindsym $mod+b exec --no-startup-id firefox
 # start PasswordMgr
@@ -113,9 +113,9 @@ bindsym $mod+y exec --no-startup-id yubioath-desktop
 # start slack
 bindsym $mod+c exec --no-startup-id slack
 # start lens
-bindsym $mod+k exec --no-startup-id nixGLIntel kitty k9s | aws sso login
+bindsym $mod+k exec --no-startup-id kitty k9s | aws sso login
 # start IDE
-bindsym $mod+i exec --no-startup-id nixGLIntel kitty -d /home/bgalinier/repos -- nvim
+bindsym $mod+i exec --no-startup-id kitty -d /home/bgalinier/repos -- nvim
 # start system management
 bindsym $mod+p exec --no-startup-id env XDG_CURRENT_DESKTOP=GNOME gnome-control-center
 # open AWS VPN client

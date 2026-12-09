@@ -1,0 +1,54 @@
+* {
+    font-family: "MesloLGS NF", "Font Awesome 6 Free";
+    font-size: 14px;
+    min-height: 0;
+    border: none;
+    border-radius: 0;
+    padding: 0;
+    margin: 0;
+}
+
+window#waybar {
+    background-color: #c1c1c1;
+    color: #1d1d1d;
+}
+
+#workspaces button {
+    padding: 0 8px;
+    color: #1d1d1d;
+    background-color: transparent;
+}
+
+#workspaces button.focused {
+    background-color: #5e5e5e;
+    color: #c1c1c1;
+}
+
+#workspaces button.urgent {
+    background-color: #A54242;
+    color: #c1c1c1;
+}
+
+#clock,
+#disk,
+#memory,
+#cpu,
+#battery,
+#pulseaudio,
+#network {
+    padding: 0 8px;
+    color: #5e5e5e;
+}
+
+#battery.critical:not(.charging) {
+    color: #A54242;
+    animation-name: blink;
+    animation-duration: 0.5s;
+    animation-timing-function: linear;
+    animation-iteration-count: infinite;
+    animation-direction: alternate;
+}
+
+@keyframes blink {
+    to { color: #1d1d1d; }
+}

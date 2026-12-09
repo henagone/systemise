@@ -1,0 +1,79 @@
+{
+    "layer": "top",
+    "position": "top",
+    "height": 40,
+    "spacing": 4,
+
+    "modules-left": ["sway/workspaces"],
+    "modules-center": ["clock"],
+    "modules-right": ["disk", "memory", "cpu", "battery", "pulseaudio", "network#wireless", "network#wired"],
+
+    "sway/workspaces": {
+        "disable-scroll": true,
+        "all-outputs": false,
+        "format": "{index}·{icon}",
+        "format-icons": {
+            "1": "󰞀",
+            "2": "󰈹",
+            "3": "",
+            "4": "",
+            "default": "󰹑"
+        }
+    },
+
+    "clock": {
+        "interval": 1,
+        "format": " {:%H:%M}",
+        "format-alt": " {:%H:%M:%S}  {:%d/%m/%Y}",
+        "tooltip": false
+    },
+
+    "disk": {
+        "interval": 25,
+        "format": "󰋊 {percentage_used}%",
+        "path": "/"
+    },
+
+    "memory": {
+        "interval": 2,
+        "format": "󰍛 {percentage}%"
+    },
+
+    "cpu": {
+        "interval": 2,
+        "format": "󰻠 {usage}%"
+    },
+
+    "battery": {
+        "states": {
+            "full": 99,
+            "warning": 30,
+            "critical": 15
+        },
+        "format": "{icon} {capacity}%",
+        "format-charging": " {capacity}%",
+        "format-full": " 100%",
+        "format-icons": ["󰂎", "󱊡", "󱊢", "󱊣", "󰁹"]
+    },
+
+    "pulseaudio": {
+        "format": " {volume}%",
+        "format-muted": "",
+        "scroll-step": 5,
+        "on-click": "pavucontrol"
+    },
+
+    "network#wireless": {
+        "interface": "wl*",
+        "format-wifi": "󱚻 up",
+        "format-disconnected": "󰖩 down",
+        "tooltip-format-wifi": "{essid} ({signalStrength}%)"
+    },
+
+    "network#wired": {
+        "interface": "en*",
+        "format-ethernet": "󰈀 up",
+        "format-disconnected": "󰈁 down",
+        "tooltip": false
+    }
+}
