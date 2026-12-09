@@ -1,0 +1,19 @@
+# kanshi — profils de moniteurs (remplace autorandr)
+# Les écrans sont identifiés par "fabricant modèle numéro-de-série" (et non par
+# le nom de port, qui change selon la station d'accueil).
+# À vérifier avec : swaymsg -t get_outputs
+# Pas d'équivalent à `gamma 1.493` d'autorandr (voir wl-gammactl dans la config sway).
+#
+# kanshi applique automatiquement le profil dont TOUS les écrans correspondent
+# aux écrans branchés.
+
+# ── Portable seul ────────────────────────────────────────────────────────────
+profile solo {
+    output eDP-1 enable mode 1920x1080 position 0,0
+}
+
+# ── Maison : portable à gauche, écran à droite ───────────────────────────────
+profile maison {
+    output eDP-1 enable mode 1920x1080 position 0,0
+    output "Iiyama North America PLE2483H-DP 1138763843338" enable mode 1920x1080 position 1920,0
+}

@@ -7,7 +7,7 @@ font pango:MesloLGS NF 10
 # ── Clavier & pavé numérique ─────────────────────────────────────────────────
 input type:keyboard {
     xkb_layout eu
-    numlock enabled
+    xkb_numlock enabled
 }
 
 # ── Souris & touchpad ────────────────────────────────────────────────────────
@@ -162,15 +162,8 @@ bindsym $mod+Tab    exec rofi -show window
 bindsym $mod+Shift+s exec grim -g "$(slurp)" - | tee ~/Pictures/screenshot-$(date +%Y%m%d-%H%M%S).png | wl-copy
 
 # ── Moniteurs — profils kanshi (remplace autorandr) ──────────────────────────
-bindsym $mod+Control+s exec kanshictl switch solo
-bindsym $mod+Control+b exec kanshictl switch blue
-bindsym $mod+Control+r exec kanshictl switch red
-bindsym $mod+Control+v exec kanshictl switch green
-bindsym $mod+Control+j exec kanshictl switch yellow
-bindsym $mod+Control+h exec kanshictl switch horloge
-bindsym $mod+Control+p exec kanshictl switch pirat
-bindsym $mod+Control+a exec kanshictl switch agora
-bindsym $mod+Control+m exec kanshictl switch maison
+exec kanshi
+bindsym $mod+Control+r exec pkill -HUP kanshi
 
 # ── Système ───────────────────────────────────────────────────────────────────
 bindsym $mod+l             exec swaylock
