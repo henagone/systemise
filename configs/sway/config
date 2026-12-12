@@ -25,24 +25,29 @@ seat seat0 xcursor_theme Future-dark-cursors 32
 output eDP-1 adaptive_sync on
 
 # Fond d'écran (remplace feh --bg-fill)
-output * bg ~/.config/wallpaper/wallpaper-pirat.png fill
+output * bg ~/.config/wallpaper/wallpaper-pirat-v2.5.png fill
 
 # Workspace sur écran principal
 workspace 1 output eDP-1
 workspace 9 output eDP-1
 
-# ── Variables couleurs (reprises depuis i3) ───────────────────────────────────
-set $bgcolor    #c1c1c1
-set $in-bgcolor #a1a1a1
-set $text       #1d1d1d
-set $indicator  #a1a1a1
-set $in-text    #717171
+# ── Variables couleurs (palette Agregio Solutions) ────────────────────────────
+set $bg        #001A70
+set $bg_dark   #000D38
+set $bg_mid    #0A2A8F
+set $fg        #F8F7F7
+set $inactive  #5B6B9E
+set $focus     #1089FF
+set $accent    #1057C8
+set $urgent    #FE5815
+set $warn      #FF861D
+set $ok        #88D910
 
 #                       border      background  text        indicator   child_border
-client.focused          $bgcolor    $bgcolor    $text       $indicator  $bgcolor
-client.unfocused        $bgcolor    $bgcolor    $in-text    $in-bgcolor $in-bgcolor
-client.focused_inactive $bgcolor    $bgcolor    $in-text    $in-bgcolor $in-bgcolor
-client.urgent           $bgcolor    $bgcolor    $text       $bgcolor    $bgcolor
+client.focused          $focus      $accent     $fg         $focus      $focus
+client.focused_inactive $accent     $bg_mid     $fg         $bg_mid     $bg_mid
+client.unfocused        $bg_mid     $bg_dark    $inactive   $bg_dark    $bg_dark
+client.urgent           $urgent     $urgent     $fg         $urgent     $urgent
 
 # ── Mise en page ─────────────────────────────────────────────────────────────
 gaps top 2

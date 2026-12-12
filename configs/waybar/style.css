@@ -9,24 +9,24 @@
 }
 
 window#waybar {
-    background-color: #c1c1c1;
-    color: #1d1d1d;
+    background-color: #001A70;
+    color: #F8F7F7;
 }
 
 #workspaces button {
     padding: 0 8px;
-    color: #1d1d1d;
+    color: #F8F7F7;
     background-color: transparent;
 }
 
 #workspaces button.focused {
-    background-color: #5e5e5e;
-    color: #c1c1c1;
+    background-color: #1089FF;
+    color: #001A70;
 }
 
 #workspaces button.urgent {
-    background-color: #A54242;
-    color: #c1c1c1;
+    background-color: #FE5815;
+    color: #F8F7F7;
 }
 
 #clock,
@@ -37,11 +37,11 @@ window#waybar {
 #pulseaudio,
 #network {
     padding: 0 8px;
-    color: #5e5e5e;
+    color: #F8F7F7;
 }
 
 #battery.critical:not(.charging) {
-    color: #A54242;
+    color: #FE5815;
     animation-name: blink;
     animation-duration: 0.5s;
     animation-timing-function: linear;
@@ -50,5 +50,14 @@ window#waybar {
 }
 
 @keyframes blink {
-    to { color: #1d1d1d; }
+    to { color: #001A70; }
+}
+
+#battery.warning:not(.charging) {
+    color: #FF861D;
+}
+
+#battery.charging,
+#battery.plugged {
+    color: #88D910;
 }

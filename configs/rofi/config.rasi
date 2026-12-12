@@ -10,14 +10,14 @@ configuration {
 }
 
 * {
-    bg:          #c1c1c1;
-    bg-alt:      #a1a1a1;
-    fg:          #1d1d1d;
-    fg-alt:      #5e5e5e;
-    selected-bg: #5e5e5e;
-    selected-fg: #c1c1c1;
-    border-col:  #1d1d1d;
-    urgent:      #A54242;
+    bg:          #001A70;
+    bg-alt:      #0A2A8F;
+    fg:          #F8F7F7;
+    fg-alt:      #8FA3D6;
+    selected-bg: #1089FF;
+    selected-fg: #001A70;
+    border-col:  #1057C8;
+    urgent:      #FE5815;
 
     background-color:   transparent;
     text-color:         @fg;

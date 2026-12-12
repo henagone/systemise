@@ -4,10 +4,10 @@
 #
 # Note : le blur d'écran n'est pas supporté par swaylock standard.
 # Pour l'effet blur, utiliser swaylock-effects (compilation depuis les sources).
-# En attendant, le fond est la couleur unie #2a2a2a.
+# En attendant, le fond est la couleur unie #001A70.
 
 # Fond
-color=2a2a2a
+color=001A70
 
 # Comportement
 show-keyboard-layout
@@ -18,25 +18,25 @@ daemonize
 # Police (cohérente avec la config sway)
 font=MesloLGS NF
 
-# Anneau de saisie — couleurs reprises depuis i3 ($bgcolor / $in-bgcolor / $text)
-inside-color=2a2a2aff
-ring-color=c1c1c1ff
+# Anneau de saisie — palette Agregio Solutions
+inside-color=000D38ff
+ring-color=1057C8ff
 line-color=00000000
-text-color=c1c1c1ff
-key-hl-color=c1c1c1ff
-bs-hl-color=a1a1a1ff
+text-color=F8F7F7ff
+key-hl-color=1089FFff
+bs-hl-color=FF861Dff
 
 # État "effacement"
-inside-clear-color=2a2a2aff
-ring-clear-color=a1a1a1ff
-text-clear-color=717171ff
+inside-clear-color=000D38ff
+ring-clear-color=FF861Dff
+text-clear-color=FF861Dff
 
 # État "vérification"
-inside-ver-color=2a2a2aff
-ring-ver-color=a1a1a1ff
-text-ver-color=c1c1c1ff
+inside-ver-color=000D38ff
+ring-ver-color=1089FFff
+text-ver-color=F8F7F7ff
 
 # État "erreur"
-inside-wrong-color=2a2a2aff
-ring-wrong-color=ff4444ff
-text-wrong-color=ff4444ff
+inside-wrong-color=000D38ff
+ring-wrong-color=FE5815ff
+text-wrong-color=FE5815ff
