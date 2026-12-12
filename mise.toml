@@ -67,7 +67,7 @@ standard_error  = "journal"
 "apt:kanshi"                  = "latest"   # profils de moniteurs Wayland (remplace autorandr)
 ## Applications
 "apt:firefox"            = "latest"
-"apt:easyeffects"        = "latest"   # réduction de bruit RNNoise
+"apt:flatpak"            = "latest"   # EasyEffects (RNNoise) est installé via Flathub, cf. tâche bootstrap
 "apt:kitty"              = "latest"
 ## Shell
 "apt:zsh"                = "latest"
@@ -127,7 +127,7 @@ standard_error  = "journal"
 "~/.config/k9s/plugins.yaml" = "configs/k9s/plugins.yaml"
 
 # ── easyeffects ──────────────────────────────────────────────────────────────
-"~/.config/easyeffects/input/rnnoise.json" = "configs/easyeffects/rnnoise.json"
+"~/.var/app/com.github.wwmm.easyeffects/config/easyeffects/input/rnnoise.json" = "configs/easyeffects/rnnoise.json"
 
 # ── rofi ───────────────────────────────────────────────────────────────────
 "~/.config/rofi/config.rasi" = "configs/rofi/config.rasi"
@@ -220,6 +220,13 @@ if ! command -v teams-for-linux >/dev/null 2>&1; then
   wget -qO /tmp/teams.deb
     "https://github.com/IsmaelMartinez/teams-for-linux/releases/download/v${TFL_VERSION}/teams-for-linux_${TFL_VERSION}_amd64.deb"
   sudo apt install -y /tmp/teams.deb && rm /tmp/teams.deb
+fi
+
+# ── EasyEffects (Flatpak : le paquet apt Ubuntu n'a pas RNNoise) ─────────────
+if ! flatpak info --user com.github.wwmm.easyeffects >/dev/null 2>&1; then
+  echo "Installation EasyEffects (Flatpak)..."
+  flatpak remote-add --user --if-not-exists flathub https://dl.flathub.org/repo/flathub.flatpakrepo
+  flatpak install --user -y flathub com.github.wwmm.easyeffects
 fi
 
 echo "Bootstrap terminé."

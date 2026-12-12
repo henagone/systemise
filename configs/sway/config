@@ -56,10 +56,10 @@ exec dbus-update-activation-environment --systemd WAYLAND_DISPLAY XDG_CURRENT_DE
 exec systemctl --user import-environment WAYLAND_DISPLAY XDG_CURRENT_DESKTOP
 
 # EasyEffects (réduction de bruit RNNoise)
-exec easyeffects --gapplication-service
+exec flatpak run com.github.wwmm.easyeffects --gapplication-service
 
 # Barre de statut (remplace polybar)
-exec_always pkill waybar 2>/dev/null; waybar
+exec_always sh -c 'pkill waybar 2>/dev/null; exec waybar'
 
 # Notifications Wayland (remplace dunst)
 exec mako
