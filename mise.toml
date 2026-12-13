@@ -123,6 +123,7 @@ standard_error  = "journal"
 "~/.config/wallpaper/wallpaper-pirat-v2.5.png" = { source = "wallpapers/wallpaper-pirat-v2.5.png", mode = "copy" }
 "~/.config/wallpaper/wallpaper-pirat-v2.6.png" = { source = "wallpapers/wallpaper-pirat-v2.6.png", mode = "copy" }
 "~/.config/wallpaper/wallpaper-pirat-v2.7.png" = { source = "wallpapers/wallpaper-pirat-v2.7.png", mode = "copy" }
+"~/.config/wallpaper/wallpaper-knar-v1.0.png" = { source = "wallpapers/wallpaper-knar-v1.0.png", mode = "copy" }
 
 # ── foot ──────────────────────────────────────────────────────────────────────
 "~/.config/foot/foot.ini" = "configs/foot/foot.ini"
