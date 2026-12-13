@@ -9,8 +9,20 @@
 }
 
 window#waybar {
+    background-color: #F8F7F7;
+    color: #001A70;
+}
+
+#workspaces,
+#disk,
+#memory,
+#cpu,
+#battery,
+#pulseaudio,
+#network {
     background-color: #001A70;
-    color: #F8F7F7;
+    border-radius: 0;
+    margin: 0;
 }
 
 #workspaces button {
@@ -29,7 +41,18 @@ window#waybar {
     color: #F8F7F7;
 }
 
-#clock,
+window#waybar #clock,
+#clock {
+    padding: 0 8px;
+    color: #001A70;
+    background-color: transparent;
+}
+
+window#waybar #clock label,
+#clock label {
+    color: #001A70;
+}
+
 #disk,
 #memory,
 #cpu,
@@ -40,24 +63,38 @@ window#waybar {
     color: #F8F7F7;
 }
 
-#battery.critical:not(.charging) {
-    color: #FE5815;
-    animation-name: blink;
-    animation-duration: 0.5s;
-    animation-timing-function: linear;
-    animation-iteration-count: infinite;
-    animation-direction: alternate;
+#disk.warning,
+#memory.warning,
+#cpu.warning {
+    background-color: #FF861D;
 }
 
-@keyframes blink {
-    to { color: #001A70; }
+#disk.critical,
+#memory.critical,
+#cpu.critical {
+    background-color: #FE5815;
 }
 
-#battery.warning:not(.charging) {
-    color: #FF861D;
+#battery.warning {
+    background-color: #FF861D;
 }
 
-#battery.charging,
-#battery.plugged {
-    color: #88D910;
+#battery.critical {
+    background-color: #FE5815;
+}
+
+/* Le module pulseaudio applique ses states quand le volume est INFERIEUR au seuil :
+   pas de classe  -> volume > 125%  (rouge)
+   .warning       -> 101% a 125%    (orange)
+   .normal        -> <= 100%        (bleu) */
+#pulseaudio {
+    background-color: #FE5815;
+}
+
+#pulseaudio.warning {
+    background-color: #FF861D;
+}
+
+#pulseaudio.normal {
+    background-color: #001A70;
 }

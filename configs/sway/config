@@ -25,7 +25,7 @@ seat seat0 xcursor_theme Future-dark-cursors 32
 output eDP-1 adaptive_sync on
 
 # Fond d'écran (remplace feh --bg-fill)
-output * bg ~/.config/wallpaper/wallpaper-pirat-v2.5.png fill
+output * bg ~/.config/wallpaper/wallpaper-pirat-v2.7.png fill
 
 # Workspace sur écran principal
 workspace 1 output eDP-1
@@ -50,7 +50,7 @@ client.unfocused        $bg_mid     $bg_dark    $inactive   $bg_dark    $bg_dark
 client.urgent           $urgent     $urgent     $fg         $urgent     $urgent
 
 # ── Mise en page ─────────────────────────────────────────────────────────────
-gaps top 2
+gaps top 0
 workspace_layout default
 default_orientation horizontal
 floating_modifier $mod normal

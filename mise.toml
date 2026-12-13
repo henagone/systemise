@@ -120,6 +120,8 @@ standard_error  = "journal"
 "~/.config/wallpaper/wallpaper-pirat-v2.0.png" = { source = "wallpapers/wallpaper-pirat-v2.0.png", mode = "copy" }
 "~/.config/wallpaper/wallpaper-pirat-v2.1.png" = { source = "wallpapers/wallpaper-pirat-v2.1.png", mode = "copy" }
 "~/.config/wallpaper/wallpaper-pirat-v2.5.png" = { source = "wallpapers/wallpaper-pirat-v2.5.png", mode = "copy" }
+"~/.config/wallpaper/wallpaper-pirat-v2.6.png" = { source = "wallpapers/wallpaper-pirat-v2.6.png", mode = "copy" }
+"~/.config/wallpaper/wallpaper-pirat-v2.7.png" = { source = "wallpapers/wallpaper-pirat-v2.7.png", mode = "copy" }
 
 # ── kitty ─────────────────────────────────────────────────────────────────────
 "~/.config/kitty/kitty.conf" = "configs/kitty/kitty.conf"
