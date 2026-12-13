@@ -148,15 +148,15 @@ bindsym $mod+Shift+8 move container to workspace number $ws8
 bindsym $mod+Shift+9 move container to workspace number $ws9
 
 # ── Lancement d'applications ─────────────────────────────────────────────────
-# nixGLIntel retiré : kitty supporte Wayland nativement
-bindsym $mod+Return exec kitty
+# foot : terminal Wayland natif
+bindsym $mod+Return exec foot
 bindsym $mod+b      exec firefox
 bindsym $mod+x      exec bitwarden
 bindsym $mod+e      exec nautilus
 bindsym $mod+y      exec yubioath-flutter
 bindsym $mod+c      exec slack
-bindsym $mod+k      exec kitty k9s
-bindsym $mod+i      exec kitty --working-directory /home/bgalinier/repos -- nvim
+bindsym $mod+k      exec foot k9s
+bindsym $mod+i      exec foot --working-directory=/home/bgalinier/repos nvim
 bindsym $mod+p      exec env XDG_CURRENT_DESKTOP=GNOME gnome-control-center
 bindsym $mod+z      exec /opt/awsvpnclient/AWS\ VPN\ Client
 bindsym $mod+d      exec rofi -show run

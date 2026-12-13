@@ -69,6 +69,7 @@ standard_error  = "journal"
 "apt:firefox"            = "latest"
 "apt:flatpak"            = "latest"   # EasyEffects (RNNoise) est installé via Flathub, cf. tâche bootstrap
 "apt:kitty"              = "latest"
+"apt:foot"               = "latest"   # terminal Wayland (sway)
 ## Shell
 "apt:zsh"                = "latest"
 "apt:git"                = "latest"
@@ -122,6 +123,9 @@ standard_error  = "journal"
 "~/.config/wallpaper/wallpaper-pirat-v2.5.png" = { source = "wallpapers/wallpaper-pirat-v2.5.png", mode = "copy" }
 "~/.config/wallpaper/wallpaper-pirat-v2.6.png" = { source = "wallpapers/wallpaper-pirat-v2.6.png", mode = "copy" }
 "~/.config/wallpaper/wallpaper-pirat-v2.7.png" = { source = "wallpapers/wallpaper-pirat-v2.7.png", mode = "copy" }
+
+# ── foot ──────────────────────────────────────────────────────────────────────
+"~/.config/foot/foot.ini" = "configs/foot/foot.ini"
 
 # ── kitty ─────────────────────────────────────────────────────────────────────
 "~/.config/kitty/kitty.conf" = "configs/kitty/kitty.conf"
