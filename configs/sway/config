@@ -160,8 +160,8 @@ bindsym $mod+k      exec foot k9s
 bindsym $mod+i      exec foot --working-directory=/home/bgalinier/repos nvim
 bindsym $mod+p      exec env XDG_CURRENT_DESKTOP=GNOME gnome-control-center
 bindsym $mod+z      exec /opt/awsvpnclient/AWS\ VPN\ Client
-bindsym $mod+d      exec rofi -show run
-bindsym $mod+Tab    exec rofi -show window
+bindsym $mod+d      exec wofi --show drun
+bindsym $mod+Tab    exec ~/.config/wofi/window-switcher.sh
 
 # ── Captures d'écran (grim + slurp — remplace flameshot) ─────────────────────
 # Sélection de zone → fichier + presse-papiers

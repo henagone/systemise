@@ -1,0 +1,46 @@
+/* Palette Agregio Solutions — miroir de configs/sway/config */
+window {
+    background-color: #001A70;
+    border: 2px solid #1057C8;
+    border-radius: 0;
+    font-family: "MesloLGS NF";
+    font-size: 11pt;
+}
+
+#input {
+    background-color: #0A2A8F;
+    color: #F8F7F7;
+    border: none;
+    border-radius: 0;
+    padding: 8px 12px;
+    margin: 0;
+}
+
+#input::placeholder {
+    color: #8FA3D6;
+}
+
+#scroll {
+    background-color: #001A70;
+    margin: 4px 0;
+}
+
+#entry {
+    background-color: transparent;
+    color: #F8F7F7;
+    padding: 6px 12px;
+}
+
+#entry:selected {
+    background-color: #1089FF;
+    color: #001A70;
+}
+
+#text:selected {
+    color: #001A70;
+    font-weight: bold;
+}
+
+#img {
+    margin-right: 8px;
+}

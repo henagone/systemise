@@ -7,10 +7,11 @@
 
     "modules-left": ["sway/workspaces"],
     "modules-center": ["clock"],
-    "modules-right": ["disk", "memory", "cpu", "battery", "pulseaudio", "custom/vpn", "network#wireless", "network#wired"],
+    "modules-right": ["disk", "memory", "cpu", "battery", "pulseaudio", "custom/vpn", "network#wireless", "network#wired", "custom/power"],
 
     "sway/workspaces": {
         "disable-scroll": true,
+        "disable-click": true,
         "all-outputs": false,
         "format": "{index}·{icon}",
         "format-icons": {
@@ -96,6 +97,12 @@
         "format-wifi": "󱚻 up",
         "format-disconnected": "󰖩 down",
         "tooltip-format-wifi": "{essid} ({signalStrength}%)"
+    },
+
+    "custom/power": {
+        "format": "⏻",
+        "on-click": "bash $HOME/.config/waybar/scripts/power-menu.sh",
+        "tooltip": false
     },
 
     "network#wired": {

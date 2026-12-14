@@ -1,0 +1,7 @@
+width=400
+prompt=Rechercher…
+term=foot
+allow_images=true
+image_size=20
+gtk_dark=true
+no_actions=true

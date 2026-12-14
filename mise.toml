@@ -47,7 +47,7 @@ standard_error  = "journal"
 "apt:autorandr"          = "latest"   # profils moniteurs X11
 "apt:numlockx"           = "latest"
 "apt:x11-xkb-utils"      = "latest"   # setxkbmap
-"apt:rofi"               = "latest"
+"apt:wofi"               = "latest"
 "apt:flameshot"          = "latest"
 "apt:xclip"              = "latest"   # presse-papiers X11
 "apt:blueman"            = "latest"
@@ -74,6 +74,7 @@ standard_error  = "journal"
 ## Shell
 "apt:zsh"                = "latest"
 "apt:git"                = "latest"
+"apt:jq"                 = "latest"   # parsing JSON (window-switcher wofi)
 ## Dépendances scripts polybar
 "apt:acpi"               = "latest"
 "apt:pamixer"            = "latest"
@@ -102,7 +103,8 @@ standard_error  = "journal"
 # ── waybar ───────────────────────────────────────────────────────────────────
 "~/.config/waybar/config"             = "configs/waybar/config"
 "~/.config/waybar/style.css"          = "configs/waybar/style.css"
-"~/.config/waybar/scripts/vpn.sh"     = { source = "configs/waybar/scripts/vpn.sh", mode = "copy", permissions = "0755" }
+"~/.config/waybar/scripts/vpn.sh"        = { source = "configs/waybar/scripts/vpn.sh", mode = "copy", permissions = "0755" }
+"~/.config/waybar/scripts/power-menu.sh" = { source = "configs/waybar/scripts/power-menu.sh", mode = "copy", permissions = "0755" }
 
 # ── swaylock ─────────────────────────────────────────────────────────────────
 "~/.config/swaylock/config" = "configs/swaylock/config"
@@ -148,8 +150,10 @@ standard_error  = "journal"
 # ── easyeffects ──────────────────────────────────────────────────────────────
 "~/.var/app/com.github.wwmm.easyeffects/config/easyeffects/input/rnnoise.json" = "configs/easyeffects/rnnoise.json"
 
-# ── rofi ───────────────────────────────────────────────────────────────────
-"~/.config/rofi/config.rasi" = "configs/rofi/config.rasi"
+# ── wofi ─────────────────────────────────────────────────────────────────────
+"~/.config/wofi/config"             = "configs/wofi/config"
+"~/.config/wofi/style.css"          = "configs/wofi/style.css"
+"~/.config/wofi/window-switcher.sh" = { source = "configs/wofi/window-switcher.sh", mode = "copy", permissions = "0755" }
 
 # ── autorandr ────────────────────────────────────────────────────────────────
 "~/.config/autorandr" = { source = "configs/autorandr", mode = "symlink-each" }
