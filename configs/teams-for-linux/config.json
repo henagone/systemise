@@ -1,0 +1,5 @@
+{
+  "electronCLIFlags": [
+    ["enable-features", "WebRTCPipeWireCapturer"]
+  ]
+}

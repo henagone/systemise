@@ -1,0 +1,43 @@
+# ── Mako — notifications Wayland ─────────────────────────────────────────────
+# Palette : Agregio Solutions (miroir de configs/sway/config)
+#   $bg      #001A70   $fg       #F8F7F7
+#   $bg_dark #000D38   $inactive #5B6B9E
+#   $focus   #1089FF   $accent   #1057C8
+#   $urgent  #FE5815   $warn     #FF861D   $ok #88D910
+
+font=MesloLGS NF 11
+width=320
+height=120
+margin=8
+padding=10
+border-size=2
+border-radius=0
+icons=1
+icon-size=24
+max-icon-size=48
+
+# Position : coin supérieur droit (sous la waybar)
+anchor=top-right
+
+# Durée d'affichage (ms) ; -1 = infini jusqu'à clic
+default-timeout=5000
+ignore-timeout=0
+
+# ── Urgence normale ───────────────────────────────────────────────────────────
+background-color=#001A70
+text-color=#F8F7F7
+border-color=#1089FF
+
+# ── Urgence faible ────────────────────────────────────────────────────────────
+[urgency=low]
+background-color=#000D38
+text-color=#F8F7F7
+border-color=#5B6B9E
+default-timeout=3000
+
+# ── Urgence haute ─────────────────────────────────────────────────────────────
+[urgency=high]
+background-color=#FE5815
+text-color=#F8F7F7
+border-color=#FE5815
+default-timeout=0

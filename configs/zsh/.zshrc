@@ -18,3 +18,4 @@ eval "$(mise activate zsh)"
 
 # Config p10k (générer avec : p10k configure)
 [[ ! -f ~/.p10k.zsh ]] || source ~/.p10k.zsh
+export KUBECONFIG="$(printf "%s:" ~/.kube/kubeconfig**)"

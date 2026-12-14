@@ -7,7 +7,7 @@
 
     "modules-left": ["sway/workspaces"],
     "modules-center": ["clock"],
-    "modules-right": ["disk", "memory", "cpu", "battery", "pulseaudio", "network#wireless", "network#wired"],
+    "modules-right": ["disk", "memory", "cpu", "battery", "pulseaudio", "custom/vpn", "network#wireless", "network#wired"],
 
     "sway/workspaces": {
         "disable-scroll": true,
@@ -50,7 +50,7 @@
             "warning": 75,
             "critical": 90
         },
-        "format": "󰍛 {percentage}%"
+        "format": " {percentage}%"
     },
 
     "cpu": {
@@ -59,7 +59,7 @@
             "warning": 75,
             "critical": 90
         },
-        "format": "󰻠 {usage}%"
+        "format": " {usage}%"
     },
 
     "battery": {
@@ -69,7 +69,7 @@
         },
         "format": "{icon} {capacity}%",
         "format-charging": " {capacity}%",
-        "format-full": " 100%",
+        "format-full": "󰁹 100%",
         "format-icons": ["󰂎", "󱊡", "󱊢", "󱊣", "󰁹"]
     },
 
@@ -82,7 +82,13 @@
         "format-muted": "",
         "scroll-step": 5,
         "on-click": "pavucontrol",
-        "format-icons": ["", "", "", ""]
+        "format-icons": ["󰕾"]
+    },
+
+    "custom/vpn": {
+        "exec": "~/.config/waybar/scripts/vpn.sh",
+        "return-type": "json",
+        "interval": 5
     },
 
     "network#wireless": {

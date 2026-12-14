@@ -25,7 +25,7 @@ seat seat0 xcursor_theme Future-dark-cursors 32
 output eDP-1 adaptive_sync on
 
 # Fond d'écran (remplace feh --bg-fill)
-output * bg ~/.config/wallpaper/wallpaper-knar-v1.0.png fill
+output * bg ~/.config/wallpaper/wallpaper-knar-v1.1.png fill
 
 # Workspace sur écran principal
 workspace 1 output eDP-1
@@ -59,6 +59,7 @@ floating_modifier $mod normal
 # Exporter les variables Wayland pour systemd/D-Bus (nécessaire hors GDM)
 exec dbus-update-activation-environment --systemd WAYLAND_DISPLAY XDG_CURRENT_DESKTOP=sway
 exec systemctl --user import-environment WAYLAND_DISPLAY XDG_CURRENT_DESKTOP
+exec systemctl --user restart xdg-desktop-portal-wlr
 
 # EasyEffects (réduction de bruit RNNoise)
 exec flatpak run com.github.wwmm.easyeffects --gapplication-service

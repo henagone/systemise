@@ -19,6 +19,7 @@ window#waybar {
 #cpu,
 #battery,
 #pulseaudio,
+#custom-vpn,
 #network {
     background-color: #001A70;
     border-radius: 0;
@@ -58,6 +59,7 @@ window#waybar #clock label,
 #cpu,
 #battery,
 #pulseaudio,
+#custom-vpn,
 #network {
     padding: 0 8px;
     color: #F8F7F7;
@@ -97,4 +99,12 @@ window#waybar #clock label,
 
 #pulseaudio.normal {
     background-color: #001A70;
+}
+
+#network.disconnected {
+    background-color: #FE5815;
+}
+
+#custom-vpn.disconnected {
+    background-color: #FE5815;
 }

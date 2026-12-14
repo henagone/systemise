@@ -65,6 +65,7 @@ standard_error  = "journal"
 "apt:grim"                    = "latest"   # capture d'écran Wayland
 "apt:slurp"                   = "latest"   # sélection de région pour grim
 "apt:kanshi"                  = "latest"   # profils de moniteurs Wayland (remplace autorandr)
+"apt:nwg-displays"            = "latest"   # GUI gestion des moniteurs Wayland (remplace arandr)
 ## Applications
 "apt:firefox"            = "latest"
 "apt:flatpak"            = "latest"   # EasyEffects (RNNoise) est installé via Flathub, cf. tâche bootstrap
@@ -99,14 +100,18 @@ standard_error  = "journal"
 "~/.config/sway/config" = "configs/sway/config"
 
 # ── waybar ───────────────────────────────────────────────────────────────────
-"~/.config/waybar/config"    = "configs/waybar/config"
-"~/.config/waybar/style.css" = "configs/waybar/style.css"
+"~/.config/waybar/config"             = "configs/waybar/config"
+"~/.config/waybar/style.css"          = "configs/waybar/style.css"
+"~/.config/waybar/scripts/vpn.sh"     = { source = "configs/waybar/scripts/vpn.sh", mode = "copy", permissions = "0755" }
 
 # ── swaylock ─────────────────────────────────────────────────────────────────
 "~/.config/swaylock/config" = "configs/swaylock/config"
 
-# ── dunst ────────────────────────────────────────────────────────────────────
-"~/.config/dunst/dunstrc" = "configs/dunst/dunstrc"
+# ── mako ─────────────────────────────────────────────────────────────────────
+"~/.config/mako/config" = "configs/mako/config"
+
+# ── xdg-desktop-portal-wlr ───────────────────────────────────────────────────
+"~/.config/xdg-desktop-portal-wlr/config" = "configs/xdg-desktop-portal-wlr/config"
 
 # ── polybar ──────────────────────────────────────────────────────────────────
 "~/.config/polybar/config.ini"                 = "configs/polybar/config.ini"
@@ -124,6 +129,7 @@ standard_error  = "journal"
 "~/.config/wallpaper/wallpaper-pirat-v2.6.png" = { source = "wallpapers/wallpaper-pirat-v2.6.png", mode = "copy" }
 "~/.config/wallpaper/wallpaper-pirat-v2.7.png" = { source = "wallpapers/wallpaper-pirat-v2.7.png", mode = "copy" }
 "~/.config/wallpaper/wallpaper-knar-v1.0.png" = { source = "wallpapers/wallpaper-knar-v1.0.png", mode = "copy" }
+"~/.config/wallpaper/wallpaper-knar-v1.1.png" = { source = "wallpapers/wallpaper-knar-v1.1.png", mode = "copy" }
 
 # ── foot ──────────────────────────────────────────────────────────────────────
 "~/.config/foot/foot.ini" = "configs/foot/foot.ini"
@@ -135,6 +141,9 @@ standard_error  = "journal"
 "~/.config/k9s/config.yaml"  = "configs/k9s/config.yaml"
 "~/.config/k9s/aliases.yaml" = "configs/k9s/aliases.yaml"
 "~/.config/k9s/plugins.yaml" = "configs/k9s/plugins.yaml"
+
+# ── teams-for-linux ──────────────────────────────────────────────────────────
+"~/.config/teams-for-linux/config.json" = "configs/teams-for-linux/config.json"
 
 # ── easyeffects ──────────────────────────────────────────────────────────────
 "~/.var/app/com.github.wwmm.easyeffects/config/easyeffects/input/rnnoise.json" = "configs/easyeffects/rnnoise.json"
@@ -225,9 +234,9 @@ $needs_cache && fc-cache -f "$FONTS_DIR"
 # ── Teams for Linux ──────────────────────────────────────────────────────────
 if ! command -v teams-for-linux >/dev/null 2>&1; then
   echo "Installation Teams for Linux..."
-  TFL_VERSION=$(curl -fsSL "https://api.github.com/re  pos/IsmaelMartinez/teams-for-linux/releases/latest" \
+  TFL_VERSION=$(curl -fsSL "https://api.github.com/repos/IsmaelMartinez/teams-for-linux/releases/latest" \
     | grep '"tag_name"' | cut -d'"' -f4 | sed 's/v//')
-  wget -qO /tmp/teams.deb
+  wget -qO /tmp/teams.deb \
     "https://github.com/IsmaelMartinez/teams-for-linux/releases/download/v${TFL_VERSION}/teams-for-linux_${TFL_VERSION}_amd64.deb"
   sudo apt install -y /tmp/teams.deb && rm /tmp/teams.deb
 fi
