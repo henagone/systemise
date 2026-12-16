@@ -6,10 +6,8 @@
 # =============================================================================
 
 # ── Outils gérés par mise ────────────────────────────────────────────────────
-[tools]
-k9s     = "latest"
-lazygit = "latest"
-neovim  = "latest"
+# Déclarés dans configs/mise/tools.toml et déployés en config globale
+# (~/.config/mise/conf.d/) via la section [dotfiles] ci-dessous.
 
 # ── Bootstrap ─────────────────────────────────────────────────────────────────
 
@@ -93,6 +91,9 @@ standard_error  = "journal"
 
 # Activation X11 (lu par xrdb, appelé dans .xsessionrc)
 "~/.Xresources" = { content = "Xcursor.theme: Future-dark-cursors\nXcursor.size: 32\n" }
+
+# ── mise (outils globaux) ────────────────────────────────────────────────────
+"~/.config/mise/conf.d/systemise.toml" = "configs/mise/tools.toml"
 
 # ── i3 ───────────────────────────────────────────────────────────────────────
 "~/.config/i3/config" = "configs/i3/config"

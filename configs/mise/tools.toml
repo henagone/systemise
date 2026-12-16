@@ -1,0 +1,5 @@
+# Outils mise installés globalement (déployé dans ~/.config/mise/conf.d/)
+[tools]
+k9s     = "latest"
+lazygit = "latest"
+neovim  = "latest"
